@@ -1,0 +1,12 @@
+node_modules/
+output/
+*.log
+*.jsonl
+!examples/*.jsonl
+!case/*.jsonl
+*.html
+!index.html
+!docs/index.html
+*.local.json
+.DS_Store
+Thumbs.db

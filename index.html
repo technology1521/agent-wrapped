@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Agent Wrapped · Your year in Claude Code and Codex</title>
+<meta name="description" content="Explore your local Claude Code and Codex logs. Make a shareable yearly recap with an activity heatmap, streaks and peak hours. No account, no uploads.">
+<meta property="og:title" content="Agent Wrapped · Your year in Claude Code and Codex">
+<meta property="og:description" content="See when you coded with AI. Make a personal year card from your local sessions.">
+<meta property="og:image" content="https://technology1521.github.io/agent-wrapped/preview.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://technology1521.github.io/agent-wrapped/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect fill='%23d9fa55' width='48' height='48' rx='12'/%3E%3Cpath d='M6 19L14 34L23 10L32 34L42 14' fill='none' stroke='%23111111' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="logo" viewBox="0 0 32 32"><path d="M1 11L8 25L15 6L22 25L30 8" stroke-width="4"/></symbol>
+<symbol id="upload" viewBox="0 0 24 24"><path d="M4 15v5h16v-5M12 15V4M7 9l5-5 5 5"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M4 15v5h16v-5M12 3v12M7 10l5 5 5-5"/></symbol>
+<symbol id="external" viewBox="0 0 24 24"><path d="M6 18L18 6M7 6h11v11"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3M12 14v3"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+</defs></svg>
+<div class="shell">
+<header>
+  <div class="brand"><svg><use href="#logo"/></svg>Agent Wrapped</div>
+  <nav><a href="https://github.com/technology1521/agent-wrapped" target="_blank" rel="noopener noreferrer">GitHub <svg><use href="#external"/></svg></a><button id="lang">中文</button></nav>
+</header>
+<noscript>Enable JavaScript to view this offline report. 请启用 JavaScript 查看离线年报。</noscript>
+<main>
+  <section class="intro">
+    <div>
+      <p class="eyebrow"><span class="light"></span>CLAUDE CODE &nbsp;+&nbsp; CODEX</p>
+      <h1 id="heading">Your year in <em>code.</em></h1>
+    </div>
+    <div class="cta"><button id="add" class="primary"><svg><use href="#upload"/></svg><span data-t="open">Open session logs</span></button>
+    <p><svg><use href="#lock"/></svg><span data-t="local">Processed on this device</span></p></div>
+  </section>
+  <p id="notice" hidden role="status"></p>
+  <section class="hero">
+    <figure>
+      <canvas id="art" width="1620" height="1080" role="img"></canvas>
+      <figcaption><span id="source"></span><button type="button" id="reset" hidden data-t="clear">Clear data</button></figcaption>
+      <label class="privacy"><input type="checkbox" id="hideHours"><span data-t="hideHours">Hide my hourly pattern on PNG and SVG</span></label>
+    </figure>
+    <div class="settings">
+      <h2 data-t="make">Make your card</h2>
+      <div class="group"><div class="label" id="sourcelabel" data-t="source">Coding agent</div><div class="pick" id="agents" role="group" aria-labelledby="sourcelabel">
+        <button type="button" data-agent="all" aria-pressed="true" data-t="both">Both</button>
+        <button type="button" data-agent="claude" aria-pressed="false">Claude</button>
+        <button type="button" data-agent="codex" aria-pressed="false">Codex</button>
+      </div></div>
+      <div class="opts"><label><span data-t="year">Year</span><select id="year"></select></label><label><span data-t="tz">Time zone</span><select id="zone"></select></label></div>
+      <div class="group palette"><div class="label" id="paletteLabel" data-t="color">Palette</div><div role="group" id="themes" aria-labelledby="paletteLabel">
+        <button data-theme="lime" aria-pressed="true"></button>
+        <button data-theme="wave" aria-pressed="false"></button>
+        <button data-theme="flame" aria-pressed="false"></button>
+        <button data-theme="night" aria-pressed="false"></button>
+      </div></div>
+      <div class="group exports">
+        <button class="primary" id="save"><svg><use href="#download"/></svg><span data-t="png">Save card as PNG</span></button>
+        <div class="minor"><button id="saveSVG" data-t="svg">Save SVG</button><span>·</span><button id="saveJson" data-t="json">Stats JSON</button></div>
+      </div>
+    </div>
+  </section>
+  <section class="activity">
+    <div class="caption"><h2 data-t="activity">Daily activity</h2><span id="activeText"></span></div>
+    <div id="map"><div class="map"></div><div class="map"></div></div>
+    <div class="legend"><output id="day"></output><div><span data-t="less">Less</span><i></i><i></i><i></i><i></i><i></i><span data-t="more">More</span></div></div>
+  </section>
+  <section class="stats">
+    <div class="hours"><h2 data-t="rhythm">Coding rhythm</h2><p id="peak"></p><div id="hourBars"></div><div class="scale"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div><output id="readHour"></output></div>
+    <div class="counts"><h2 data-t="stats">By the numbers</h2><dl id="counts"></dl></div>
+  </section>
+  <details id="method"><summary data-t="method">What counts and what stays private?</summary><div id="explain"></div></details>
+  <footer><a href="https://github.com/technology1521/agent-wrapped" rel="noreferrer">Agent Wrapped <svg><use href="#external"/></svg></a><span>MIT · technology1521</span></footer>
+</main>
+</div>
+<dialog id="import" aria-labelledby="dialogTitle">
+  <div class="top"><h2 id="dialogTitle" data-t="dialog">Open local sessions</h2><button id="closeImport"><svg><use href="#close"/></svg></button></div>
+  <p data-t="private">Read Claude Code and Codex JSONL files here. Nothing is uploaded.</p>
+  <div id="drop">
+    <svg><use href="#upload"/></svg><strong data-t="drop">Drop .jsonl files here</strong>
+    <div class="brow"><button id="browse" class="primary" data-t="browse">Choose files</button><button id="browseDir" data-t="directory">Choose folder</button></div>
+    <input type="file" id="files" multiple accept=".jsonl" hidden>
+    <input type="file" id="folder" webkitdirectory multiple hidden>
+  </div>
+  <div id="paths"><p data-t="where">Look in your home folder</p><code>~/.claude/projects/</code><code>~/.codex/sessions/</code></div>
+  <p id="hint" data-t="limit"></p>
+  <p id="progress" aria-live="polite"></p>
+  <a id="cliLink" target="_blank" rel="noreferrer" href="https://github.com/technology1521/agent-wrapped/blob/main/CLI.md"><span data-t="cli">Run from the terminal</span> <svg><use href="#external"/></svg></a>
+</dialog>
+<!-- scripts -->
+<script src="parse.js"></script>
+<script src="stats.js"></script>
+<script src="art.js"></script>
+<script src="app.js"></script>
+<!-- end -->
+</body>
+</html>

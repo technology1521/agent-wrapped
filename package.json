@@ -1,0 +1,34 @@
+{
+  "name": "agent-wrapped",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Create a local year in review and a shareable SVG from Claude Code and Codex session logs.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/technology1521/agent-wrapped.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "agent-wrapped": "cli.cjs"
+  },
+  "files": [
+    "cli.cjs",
+    "build.cjs",
+    "app.js",
+    "art.js",
+    "parse.js",
+    "stats.js",
+    "index.html",
+    "style.css",
+    "CLI.md",
+    "FORMATS.md",
+    "SHOWCASE.md"
+  ],
+  "scripts": {
+    "test": "node --test test/case.test.cjs test/cli.test.cjs test/parse.test.cjs test/poster.test.cjs test/stats.test.cjs",
+    "build": "node build.cjs"
+  }
+}

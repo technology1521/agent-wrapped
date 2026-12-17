@@ -1,0 +1,6 @@
+{"timestamp":"2026-01-02T05:30:02Z","sessionId":"fictional-pier","type":"user","message":{"role":"user","content":"Check the ticket heading."}}
+{"timestamp":"2026-01-02T05:30:10Z","sessionId":"fictional-pier","type":"assistant","message":{"id":"ticket-one","role":"assistant","model":"claude-3-5-haiku-20241022","content":"The heading fits.","usage":{"input_tokens":200,"output_tokens":60}}}
+{"timestamp":"2026-01-03T05:35:02Z","sessionId":"fictional-pier","type":"user","message":{"role":"user","content":"Check the pier number."}}
+{"timestamp":"2026-01-03T05:35:10Z","sessionId":"fictional-pier","type":"assistant","message":{"id":"ticket-two","role":"assistant","model":"claude-3-5-haiku-20241022","content":"The ticket says Pier 2.","usage":{"input_tokens":200,"output_tokens":80}}}
+{"timestamp":"2026-10-04T12:30:02Z","sessionId":"fictional-autumn","type":"user","message":{"role":"user","content":"Prepare the autumn timetable."}}
+{"timestamp":"2026-10-04T12:30:10Z","sessionId":"fictional-autumn","type":"assistant","message":{"id":"ticket-three","role":"assistant","model":"claude-sonnet-4-5","content":"The new schedule is ready.","usage":{"input_tokens":200,"output_tokens":100}}}

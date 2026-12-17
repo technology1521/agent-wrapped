@@ -1,0 +1,1124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; img-src data: blob:; style-src 'sha256-OBxob/TkHA2Qrmq2B4KDLieNKvABTfR0F0TqLg13zCc='; script-src 'sha256-RmRepFb6AbaB7tpJWtXGJ0OTiEPCO6VKDAzC8Vif0+Q=' 'sha256-3VQsXLwiZLmcub9otf23GFxrt4agX/fZknGPS2N/qmc=' 'sha256-LnDDvT60KNekDivMcnKFn0ZKrz4zuR3pDrqGFPFVn14=' 'sha256-KRnVzrrtTL4yhYhNRgytMxwUwjRLCxplAXapORdMIhk=' 'sha256-b2PGDnZWA15tGiVvMvFA0cvXFe3AGSAyba1B9DhBMrA='">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Agent Wrapped · Your year in Claude Code and Codex</title>
+<meta name="description" content="Explore your local Claude Code and Codex logs. Make a shareable yearly recap with an activity heatmap, streaks and peak hours. No account, no uploads.">
+<meta property="og:title" content="Agent Wrapped · Your year in Claude Code and Codex">
+<meta property="og:description" content="See when you coded with AI. Make a personal year card from your local sessions.">
+<meta property="og:image" content="https://technology1521.github.io/agent-wrapped/preview.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://technology1521.github.io/agent-wrapped/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect fill='%23d9fa55' width='48' height='48' rx='12'/%3E%3Cpath d='M6 19L14 34L23 10L32 34L42 14' fill='none' stroke='%23111111' stroke-width='5'/%3E%3C/svg%3E">
+<style>*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#121316;--panel:#1b1d21;--fg:#f7f6f1;--muted:#b4b6bc;--edge:#37393f;--accent:#dafa54;--mono:'Cascadia Mono',Consolas,'Liberation Mono',monospace}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 'Segoe UI Variable Text','Segoe UI',Helvetica,'PingFang SC','Microsoft YaHei',sans-serif;-webkit-font-smoothing:antialiased}
+.shell{width:min(1136px,92%);margin:auto}
+nav,header,.brand,.cta p,.caption,.intro,.legend,.legend div,footer,.top,.pick,.brow,#themes,.minor,.palette,figcaption,.scale{display:flex;align-items:center}
+header,.intro,.caption,.legend,footer,.top,.scale,.palette,figcaption{justify-content:space-between;gap:16px}
+header{height:82px;border-bottom:1px solid var(--edge)}
+nav{gap:26px}
+button,a,select{color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a,button{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;gap:7px}
+button,select{border:1px solid var(--edge);border-radius:10px;background:#24262b;min-height:42px;padding:9px 16px;font-size:15px;font-weight:600;transition:background .15s,border-color .15s}
+button:disabled,select:disabled{opacity:.53;cursor:default}
+button:hover:enabled,select:hover:enabled{background:#33353b;border-color:#787b84}
+a:hover,figcaption button:hover:enabled,.minor button:hover:enabled{color:var(--accent)}
+:focus-visible{outline:3px solid #fcaf74;outline-offset:4px}
+[hidden]{display:none!important}
+svg{width:1.24em;height:1.24em;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
+.defs{position:absolute;width:0;height:0}
+.brand{font-weight:700;font-size:21px;letter-spacing:-.8px;gap:11px}
+.brand svg{width:35px;height:35px;color:var(--accent)}
+nav a,footer a{font-weight:600;font-size:15px;gap:3px}
+nav a svg,footer a svg{width:17px}
+#lang{padding:5px 14px;font-size:14px;min-height:36px;border-radius:20px;background:transparent}
+#lang:hover{border-color:var(--accent)}
+.intro{padding:44px 0 31px;align-items:end}
+p,h1,h2,figure,dl,dd{margin:0}
+h1,h2{font-family:'Segoe UI Variable Display','Segoe UI',Helvetica,'PingFang SC','Microsoft YaHei',sans-serif}
+h1{font-size:clamp(44px,5.6vw,80px);font-weight:650;line-height:1.13;letter-spacing:-.064em}
+h1 em{font-family:Georgia,'Times New Roman',serif;font-weight:400;color:var(--accent);letter-spacing:-.048em}
+:lang(zh) h1{font-size:clamp(34px,4.5vw,65px);line-height:1.28;letter-spacing:-.04em}
+:lang(zh) h1 em{font-family:inherit;font-style:normal;font-weight:inherit}
+.eyebrow{font:600 13px/1.35 var(--mono);letter-spacing:.09em;color:var(--muted);margin:0 0 10px;display:flex;align-items:center;gap:10px}
+.light{width:8px;height:8px;background:var(--accent);border-radius:50%}
+.cta{text-align:center}
+.cta p{margin:8px 0 2px;justify-content:center;gap:6px;color:var(--muted);font-size:13px}
+.cta p svg{width:15px;height:15px}
+.primary{background:var(--accent);color:#15170c;border-color:transparent;font-weight:680;min-height:50px;padding:12px 24px;gap:10px;font-size:16px;letter-spacing:-.01em}
+.primary:hover:enabled{background:#edff93;border-color:transparent}
+#add{padding:12px 27px}
+.hero{display:grid;grid-template-columns:minmax(0,1.94fr) minmax(326px,1fr);gap:26px;align-items:start}
+figure{min-width:0}
+canvas{display:block;width:100%;height:auto;aspect-ratio:3/2;background:var(--panel);border-radius:18px}
+figcaption{margin-top:10px;font:13px/1.6 var(--mono);color:var(--muted)}
+figcaption button,.minor button{background:transparent;padding:0;min-height:30px;font-size:14px;border:none;border-radius:2px;color:var(--fg)}
+figcaption button{flex:none}
+figcaption button:hover:enabled,.minor button:hover:enabled{background:transparent;text-decoration:underline}
+.settings{background:var(--panel);border:1px solid var(--edge);border-radius:18px;padding:clamp(20px,2.4vw,32px);min-height:clamp(420px,39.4vw,488px);display:flex;flex-direction:column;justify-content:space-between;gap:19px}
+h2{font-size:25px;line-height:1.2;letter-spacing:-.035em;font-weight:650}
+.label,label span{color:var(--muted);font-size:14px;display:block;margin-bottom:9px;font-weight:550}
+.pick{background:var(--bg);border:1px solid var(--edge);padding:4px;border-radius:11px;gap:2px}
+.pick button{background:none;border:0;min-width:0;font-weight:500;color:var(--muted);font-size:14px;min-height:37px;padding:7px 4px;border-radius:7px;flex:1}
+.pick button[aria-pressed=true]{color:var(--fg);background:#393c42;opacity:1}
+.opts{display:grid;grid-template-columns:1fr 1.6fr;gap:14px}
+select{display:block;max-width:100%;width:100%;padding:11px 10px;line-height:1.45;text-overflow:ellipsis}
+label{min-width:0}
+.privacy{display:inline-flex;align-items:center;gap:9px;min-height:34px;margin-top:4px;cursor:pointer}
+.privacy span{margin:0;color:var(--fg);font-weight:400}
+.privacy input{flex:none;accent-color:var(--accent);width:17px;height:17px;cursor:pointer;margin:0}
+.privacy input:checked+span{color:var(--accent)}
+.palette{border-top:1px solid var(--edge);padding-top:20px}
+.palette .label{margin:0}
+#themes{gap:14px}
+#themes button{padding:0;min-height:30px;width:30px;height:30px;border-radius:50%;border:1px solid #ffffff25;position:relative}
+#themes button[aria-pressed=true]{outline:2px solid var(--fg);outline-offset:3px}
+#themes button[data-theme=lime]{background:#dafa54}
+#themes button[data-theme=wave]{background:#aebeff}
+#themes button[data-theme=flame]{background:#ff6941}
+#themes button[data-theme=night]{background:linear-gradient(135deg,#161825 60%,#dafa54 60%)}
+#themes button:hover{box-shadow:0 0 0 3px #ffffff55}
+#save{width:100%;background:#f2f2ee;color:#171818}
+#save:hover{background:#dafa54}
+.minor{margin:8px 0 -7px;justify-content:center;gap:13px;color:var(--muted)}
+.minor button{color:inherit;font-weight:500}
+.activity,.stats,details,footer{margin-top:38px;padding-top:30px;border-top:1px solid var(--edge)}
+.caption span,.legend,output,.scale,footer{font-size:14px;color:var(--muted)}
+#map{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:clamp(2px,.32vw,5px)}
+.map{display:grid;grid-template-rows:repeat(7,1fr);grid-template-columns:repeat(27,minmax(0,1fr));grid-auto-flow:column;gap:clamp(2px,.32vw,5px)}
+.map button,.map b,.legend i{display:block;min-height:0;aspect-ratio:1;width:100%;padding:0;border:none;border-radius:3px}
+.map button:hover:enabled,.map button:focus-visible,.map button[aria-pressed=true]{outline:2px solid #fff;outline-offset:1px}
+.map .l0,.legend i:first-of-type{background:#2c3032}
+.map .l1,.legend i:nth-of-type(2){background:#495d35}
+.map .l2,.legend i:nth-of-type(3){background:#739842}
+.map .l3,.legend i:nth-of-type(4){background:#a9cd48}
+.map .l4,.legend i:last-of-type{background:var(--accent)}
+.legend{margin-top:14px}
+.legend div{gap:5px;font-size:13px}
+.legend i{width:13px}
+.legend span{margin:0 2px}
+output{font-family:var(--mono);font-size:13px;display:block}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:7%}
+.hours p{margin:16px 0 8px;color:var(--muted)}
+#hourBars{display:grid;grid-template-columns:repeat(24,1fr);height:172px;gap:4px;align-items:end}
+#hourBars button{padding:0;min-height:3px;height:100%;border:0;border-radius:4px 4px 0 0;background:#9babe2}
+#hourBars .best,#hourBars button:hover,#hourBars button:focus-visible{background:var(--accent)}
+.scale{font-family:var(--mono);margin:6px 0 9px}
+dl{margin-top:12px;font-size:15px}
+dl div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:8px 0;border-bottom:1px solid var(--edge)}
+dt{color:var(--muted)}
+dd{font:600 15px/1.45 var(--mono);text-align:right}
+details{margin-top:38px}
+summary{font-weight:600;cursor:pointer}
+details p,dialog p{color:var(--muted);font-size:15px;line-height:1.65;margin-top:14px}
+footer{margin:28px 0 40px}
+dialog{width:min(520px,93%);border-radius:20px;border:1px solid #54575c;background:var(--panel);padding:28px;color:var(--fg);max-height:91dvh}
+dialog::backdrop{background:#000a}
+#closeImport{padding:6px;min-height:34px}
+#drop{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;border:1px dashed #676970;background:#16181b;margin:19px 0;border-radius:14px;padding:24px 12px}
+#drop.over{border-color:var(--accent);background:#2d341b}
+#drop>svg{width:30px;height:30px;color:var(--accent)}
+.brow{flex-wrap:wrap;gap:10px;justify-content:center}
+.brow button{min-height:40px;font-size:14px;padding:9px 15px}
+code{font:14px/1.7 var(--mono);display:block}
+#hint{font-size:14px}
+#cliLink{margin-top:15px;font-size:15px;color:var(--accent)}
+#progress,#notice{color:#ffbb96;overflow-wrap:anywhere}
+#notice{margin-bottom:16px}
+#progress:empty{display:none}
+@media (max-width:940px){
+  .hero{grid-template-columns:minmax(0,1fr) 286px;gap:16px}
+  .settings{padding:18px;min-height:0;gap:14px}
+  .opts{gap:10px}
+  .palette{padding-top:15px}
+  #themes{gap:11px}
+  #themes button{width:26px;height:26px;min-height:26px}
+  h2{font-size:22px}
+  .intro{padding-top:35px}
+}
+@media (max-width:800px){
+  .shell{width:min(92%,680px)}
+  header{height:69px}
+  .hero{grid-template-columns:minmax(0,1fr);gap:18px}
+  .settings{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 28px;padding:24px}
+  .settings h2{grid-column:1/-1}
+  .palette{border-top:0;padding-top:0}
+  .stats{grid-template-columns:1fr;gap:28px}
+  .map{gap:2px}
+  .map button{border-radius:1px}
+  .eyebrow{font-size:11px}
+  .primary{font-size:15px}
+  .intro{align-items:center;padding:30px 0 23px}
+  h1{font-size:clamp(37px,6.2vw,51px)}
+}
+@media (max-width:620px){
+  .shell{width:90%}
+  .brand{font-size:17px;gap:6px}
+  .brand svg{width:27px}
+  nav{gap:12px}
+  #lang{font-size:13px;min-height:32px;padding:5px 10px}
+  nav a{font-size:13px}
+  .intro{display:block}
+  .cta{margin-top:19px;display:flex;align-items:center;gap:13px}
+  .cta p{margin:0;line-height:1.35;font-size:12px;max-width:130px;text-align:left}
+  #add{font-size:14px;min-height:44px;padding:10px 14px;flex:none;gap:6px}
+  h1,:lang(zh) h1{font-size:clamp(34px,10vw,54px)}
+  canvas{border-radius:12px}
+  .settings{display:flex;gap:18px;padding:20px}
+  figcaption{font-size:12px}
+  .activity,.stats,details,footer{margin-top:25px;padding-top:24px}
+  .caption,.legend{align-items:start;flex-direction:column;gap:10px}
+  #hourBars{gap:2px}
+  footer,footer a{font-size:12px}
+  dialog{padding:19px}
+  #map{grid-template-columns:1fr}
+  .map{gap:3px}
+  .map+.map{margin-top:10px}
+  .map button{border-radius:2px}
+  .map b,.map button{min-width:0}
+  dl div{font-size:14px}
+}
+@media(max-width:375px){
+  #add{padding:9px 10px;font-size:13px}
+  nav a svg{display:none}
+  header,nav{gap:7px}
+  .brand{font-size:16px}
+  .settings{padding:16px}
+  .cta{gap:9px}
+  .map{gap:2px}
+  .brow button{padding:9px 10px}
+  .palette .label{font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}</style>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="logo" viewBox="0 0 32 32"><path d="M1 11L8 25L15 6L22 25L30 8" stroke-width="4"/></symbol>
+<symbol id="upload" viewBox="0 0 24 24"><path d="M4 15v5h16v-5M12 15V4M7 9l5-5 5 5"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M4 15v5h16v-5M12 3v12M7 10l5 5 5-5"/></symbol>
+<symbol id="external" viewBox="0 0 24 24"><path d="M6 18L18 6M7 6h11v11"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3M12 14v3"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+</defs></svg>
+<div class="shell">
+<header>
+  <div class="brand"><svg><use href="#logo"/></svg>Agent Wrapped</div>
+  <nav><a href="https://github.com/technology1521/agent-wrapped" target="_blank" rel="noopener noreferrer">GitHub <svg><use href="#external"/></svg></a><button id="lang">中文</button></nav>
+</header>
+<noscript>Enable JavaScript to view this offline report. 请启用 JavaScript 查看离线年报。</noscript>
+<main>
+  <section class="intro">
+    <div>
+      <p class="eyebrow"><span class="light"></span>CLAUDE CODE &nbsp;+&nbsp; CODEX</p>
+      <h1 id="heading">Your year in <em>code.</em></h1>
+    </div>
+    <div class="cta"><button id="add" class="primary"><svg><use href="#upload"/></svg><span data-t="open">Open session logs</span></button>
+    <p><svg><use href="#lock"/></svg><span data-t="local">Processed on this device</span></p></div>
+  </section>
+  <p id="notice" hidden role="status"></p>
+  <section class="hero">
+    <figure>
+      <canvas id="art" width="1620" height="1080" role="img"></canvas>
+      <figcaption><span id="source"></span><button type="button" id="reset" hidden data-t="clear">Clear data</button></figcaption>
+      <label class="privacy"><input type="checkbox" id="hideHours"><span data-t="hideHours">Hide my hourly pattern on PNG and SVG</span></label>
+    </figure>
+    <div class="settings">
+      <h2 data-t="make">Make your card</h2>
+      <div class="group"><div class="label" id="sourcelabel" data-t="source">Coding agent</div><div class="pick" id="agents" role="group" aria-labelledby="sourcelabel">
+        <button type="button" data-agent="all" aria-pressed="true" data-t="both">Both</button>
+        <button type="button" data-agent="claude" aria-pressed="false">Claude</button>
+        <button type="button" data-agent="codex" aria-pressed="false">Codex</button>
+      </div></div>
+      <div class="opts"><label><span data-t="year">Year</span><select id="year"></select></label><label><span data-t="tz">Time zone</span><select id="zone"></select></label></div>
+      <div class="group palette"><div class="label" id="paletteLabel" data-t="color">Palette</div><div role="group" id="themes" aria-labelledby="paletteLabel">
+        <button data-theme="lime" aria-pressed="true"></button>
+        <button data-theme="wave" aria-pressed="false"></button>
+        <button data-theme="flame" aria-pressed="false"></button>
+        <button data-theme="night" aria-pressed="false"></button>
+      </div></div>
+      <div class="group exports">
+        <button class="primary" id="save"><svg><use href="#download"/></svg><span data-t="png">Save card as PNG</span></button>
+        <div class="minor"><button id="saveSVG" data-t="svg">Save SVG</button><span>·</span><button id="saveJson" data-t="json">Stats JSON</button></div>
+      </div>
+    </div>
+  </section>
+  <section class="activity">
+    <div class="caption"><h2 data-t="activity">Daily activity</h2><span id="activeText"></span></div>
+    <div id="map"><div class="map"></div><div class="map"></div></div>
+    <div class="legend"><output id="day"></output><div><span data-t="less">Less</span><i></i><i></i><i></i><i></i><i></i><span data-t="more">More</span></div></div>
+  </section>
+  <section class="stats">
+    <div class="hours"><h2 data-t="rhythm">Coding rhythm</h2><p id="peak"></p><div id="hourBars"></div><div class="scale"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div><output id="readHour"></output></div>
+    <div class="counts"><h2 data-t="stats">By the numbers</h2><dl id="counts"></dl></div>
+  </section>
+  <details id="method"><summary data-t="method">What counts and what stays private?</summary><div id="explain"></div></details>
+  <footer><a href="https://github.com/technology1521/agent-wrapped" rel="noreferrer">Agent Wrapped <svg><use href="#external"/></svg></a><span>MIT · technology1521</span></footer>
+</main>
+</div>
+<dialog id="import" aria-labelledby="dialogTitle">
+  <div class="top"><h2 id="dialogTitle" data-t="dialog">Open local sessions</h2><button id="closeImport"><svg><use href="#close"/></svg></button></div>
+  <p data-t="private">Read Claude Code and Codex JSONL files here. Nothing is uploaded.</p>
+  <div id="drop">
+    <svg><use href="#upload"/></svg><strong data-t="drop">Drop .jsonl files here</strong>
+    <div class="brow"><button id="browse" class="primary" data-t="browse">Choose files</button><button id="browseDir" data-t="directory">Choose folder</button></div>
+    <input type="file" id="files" multiple accept=".jsonl" hidden>
+    <input type="file" id="folder" webkitdirectory multiple hidden>
+  </div>
+  <div id="paths"><p data-t="where">Look in your home folder</p><code>~/.claude/projects/</code><code>~/.codex/sessions/</code></div>
+  <p id="hint" data-t="limit"></p>
+  <p id="progress" aria-live="polite"></p>
+  <a id="cliLink" target="_blank" rel="noreferrer" href="https://github.com/technology1521/agent-wrapped/blob/main/CLI.md"><span data-t="cli">Run from the terminal</span> <svg><use href="#external"/></svg></a>
+</dialog>
+<script>window.wrappedReport=null;</script>
+<script>// Streaming JSONL reader. Keep only numeric events and opaque matching keys.
+;(function (root) {
+  'use strict'
+
+  const object = x => x !== null && typeof x === 'object' && !Array.isArray(x)
+  const string = x => typeof x === 'string' && /\S/.test(x)
+  const count = x => Number.isSafeInteger(x) && x >= 0
+  const knownContext = /^\s*(?:#\s*AGENTS\.md instructions for\b|<(?:environment_context|instructions|permissions instructions|turn_aborted|subagent_notification|system-reminder|command-name|command-message|local-command-caveat|local-command-stdout|local-command-stderr|ide_opened_file|ide_selection|task-notification|skills_instructions|collaboration_mode)\b)/i
+  const calls = new Set(['function_call', 'custom_tool_call', 'local_shell_call',
+    'web_search_call', 'tool_search_call', 'computer_call', 'image_generation_call'])
+
+  // Non-cryptographic fingerprints are private to this parse. Never emit them.
+  function key(value) {
+    let a = 0x811c9dc5, b = 0x243f6a88
+    for (let i = 0; i < value.length; i++) {
+      const unit = value.charCodeAt(i)
+      a = Math.imul(a ^ unit, 16777619)
+      b = Math.imul(b ^ unit, 0x5bd1e995)
+      b ^= b >>> 15
+    }
+    return (a >>> 0).toString(36) + '.' + (b >>> 0).toString(36)
+  }
+
+  function family(value) {
+    if (!string(value) || value.length > 96) return 'other'
+    const name = value.toLowerCase()
+    if (/^gpt-5(?:\.\d+)?(?:-codex)?(?:-mini|-nano|-pro|-max|-spark)?(?:-\d{4}-\d\d-\d\d)?$/.test(name)) return 'GPT-5'
+    if (/^gpt-4(?:o|\.\d+)?(?:-mini|-turbo|-nano)?(?:-\d{4}-\d\d-\d\d)?$/.test(name)) return 'GPT-4'
+    if (/^o[134](?:-mini|-pro)?(?:-\d{4}-\d\d-\d\d)?$/.test(name)) return 'o-series'
+    const claude = /^claude-(?:\d(?:[-.]\d)?-)?(opus|sonnet|haiku)(?:-\d(?:[-.]\d)?)?(?:-\d{8}|-latest)?$/.exec(name)
+    if (claude) return {opus:'Claude Opus', sonnet:'Claude Sonnet', haiku:'Claude Haiku'}[claude[1]]
+    return 'other'
+  }
+
+  function timestamp(v) {
+    if (count(v)) return v <= 253402300799999 ? v : null
+    if (typeof v !== 'string' || v.length > 48) return null
+    const m = /^(\d{4})-(\d\d)-(\d\d)T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)$/i.exec(v)
+    if (!m) return null
+    const ts = Date.parse(v)
+    if (!count(ts) || ts > 253402300799999) return null
+    // Date.parse normalizes dates such as February 31 in some engines.
+    return +m[3] <= new Date(Date.UTC(+m[1], +m[2], 0)).getUTCDate() ? ts : null
+  }
+
+  function hidden(row) {
+    return row.isMeta || row.isSidechain || row.isCompactSummary || row.isSynthetic ||
+      row.isVisible === false || row.hidden || row.isApiErrorMessage || row.phase === 'analysis' ||
+      row.channel === 'analysis' || row.visibility === 'hidden' || row.status === 'in_progress'
+  }
+
+  function fingerprint(content, speaker) {
+    const parts = []
+    for (const item of Array.isArray(content) ? content : [content]) {
+      let value
+      if (string(item)) value = item
+      else if (object(item) && !hidden(item) && !item.thought &&
+               ['text','input_text','output_text'].includes(item.type)) value = item.text
+      if (string(value) && (speaker !== 'user' || !knownContext.test(value))) parts.push(value)
+    }
+    return parts.length ? key(parts.join('\n').trim().replace(/\r\n?/g, '\n')) : ''
+  }
+
+  function sum(values) {
+    if (values.some(v => v != null && !count(v))) return null
+    const total = values.reduce((n, v) => n + (v ?? 0), 0)
+    return count(total) ? total : null
+  }
+
+  function claudeTokens(usage) {
+    if (!object(usage)) return null
+    let write = usage.cache_creation_input_tokens
+    if (write == null && object(usage.cache_creation)) {
+      const detail = usage.cache_creation
+      write = sum([detail.ephemeral_5m_input_tokens, detail.ephemeral_1h_input_tokens])
+      if (write == null) return null
+    }
+    return sum([usage.input_tokens, usage.output_tokens, write, usage.cache_read_input_tokens])
+  }
+
+  function codexTokens(usage) {
+    if (!object(usage)) return null
+    if (usage.total_tokens != null) return count(usage.total_tokens) ? usage.total_tokens : null
+    if (usage.input_tokens == null && usage.output_tokens == null) return null
+    return sum([usage.input_tokens, usage.output_tokens])
+  }
+
+  function createParser() {
+    const stats = {files:0, lines:0, invalid:0, skipped:0, duplicates:0}
+    const events = [], ids = new Map(), emitted = new Map(), counters = new Map()
+    let file, result
+
+    function startFile() {
+      if (result) throw new Error('Parser is finished')
+      stats.files++
+      file = {codex:'', claude:'', model:'other', speaker:'', pairs:new Map()}
+    }
+
+    function sessionNumber(agent, id) {
+      const label = agent + '/' + id
+      if (!ids.has(label)) ids.set(label, ids.size + 1)
+      return ids.get(label)
+    }
+
+    // One accepted assistant row can supply text, tools and usage together.
+    function emit(agent, session, ts, model, kind, identity, tokens = 0) {
+      const id = session + '/' + kind + '/' + identity
+      const previous = emitted.get(id)
+      if (previous) {
+        if (kind === 'usage') previous.tokens = Math.max(previous.tokens, tokens)
+        if (previous.model === 'other') previous.model = model
+        previous.ts = Math.min(previous.ts, ts)
+        return false
+      }
+      const event = {ts, agent, session, kind, tokens, model}
+      emitted.set(id, event)
+      events.push(event)
+      return true
+    }
+
+    function claude(row, ts, fallback) {
+      const msg = row.message
+      if (!object(msg) || hidden(msg) || (msg.role != null && msg.role !== row.type) ||
+          msg.model === '<synthetic>' || msg.error) return 'skipped'
+      const sid = row.sessionId || row.session_id
+      if (string(sid)) file.claude = key(sid)
+      if (!file.claude) file.claude = 'file.' + fallback()
+      const session = sessionNumber('claude', file.claude)
+      const model = family(msg.model)
+      const text = fingerprint(msg.content, row.type)
+      const message = row.type === 'assistant' ? [msg.id, row.requestId, row.uuid] : [row.uuid, msg.id]
+      const primary = message.find(string)
+      const identity = primary ? key(primary) : ts + '/' + fallback()
+      let seen = false, added = false
+      function add(kind, id, tokens) {
+        seen = true
+        if (emit('claude',session,ts,model,kind,id,tokens)) added = true
+      }
+      if (text) add(row.type, identity)
+      if (row.type === 'assistant') {
+        let index = 0
+        if (Array.isArray(msg.content)) for (const block of msg.content) {
+          if (!object(block) || hidden(block) || !['tool_use','server_tool_use'].includes(block.type)) continue
+          add('tool', string(block.id) ? key(block.id) : identity + '/' + index)
+          index++
+        }
+        const tokens = claudeTokens(msg.usage)
+        if (tokens > 0) add('usage', identity, tokens)
+      }
+      return added ? '' : seen ? 'duplicates' : 'skipped'
+    }
+
+    function tokenCount(session, ts, model, info) {
+      if (!object(info)) return 'skipped'
+      const total = codexTokens(info.total_token_usage)
+      const last = codexTokens(info.last_token_usage)
+      if (!(total > 0 || (total == null && last > 0))) return 'skipped'
+      if (!counters.has(session)) counters.set(session, [])
+      counters.get(session).push({ts, model, total, last})
+      return ''
+    }
+
+    // A rollout often records both event_msg and response_item for one turn.
+    function mirrored(source, role, text) {
+      if (file.speaker !== role) {
+        file.pairs.clear()
+        file.speaker = role
+      }
+      const balance = file.pairs.get(text) || 0
+      const step = source === 'event_msg' ? 1 : -1
+      file.pairs.set(text, balance + step)
+      return balance * step < 0
+    }
+
+    function codex(row, ts, fallback) {
+      const p = row.payload
+      if (!object(p) || hidden(p)) return 'skipped'
+      if (row.type === 'session_meta') {
+        const sid = [p.id,p.session_id].find(string)
+        file.codex = sid ? key(sid) : 'file.' + fallback()
+        file.speaker = ''
+        file.model = family(p.model)
+        return 'skipped'
+      }
+      if (row.type === 'turn_context') {
+        file.model = family(p.model)
+        file.speaker = ''
+        return 'skipped'
+      }
+      if (['task_started','task_complete','turn_aborted'].includes(p.type)) file.speaker = ''
+      if (!file.codex) file.codex = 'file.' + fallback()
+      const session = sessionNumber('codex', file.codex)
+      const model = string(p.model) ? family(p.model) : file.model
+      if (row.type === 'event_msg' && p.type === 'token_count') {
+        return tokenCount(session, ts, model, p.info)
+      }
+      if (row.type === 'response_item' && calls.has(p.type)) {
+        const call = [p.call_id, p.id].find(string)
+        const id = call ? key(call) : ts + '/' + fallback()
+        return emit('codex',session,ts,model,'tool',id) ? '' : 'duplicates'
+      }
+      let role, content
+      if (row.type === 'event_msg') {
+        if (p.type === 'user_message') role = 'user'
+        else if (p.type === 'agent_message') role = 'assistant'
+        else return 'skipped'
+        content = p.message
+      } else if (p.type === 'message' && (p.role === 'user' || p.role === 'assistant')) {
+        if (p.recipient && p.recipient !== 'all') return 'skipped'
+        role = p.role
+        content = p.content
+      } else return 'skipped'
+      const text = fingerprint(content, role)
+      if (!text) return 'skipped'
+      if (mirrored(row.type,role,text)) return 'duplicates'
+      const identity = string(p.id) ? key(p.id) : ts + '/' + text
+      return emit('codex',session,ts,model,role,identity) ? '' : 'duplicates'
+    }
+
+    function read(row, line) {
+      if (!object(row)) return 'invalid'
+      if (hidden(row)) return 'skipped'
+      const isCodex = ['event_msg','response_item','session_meta','turn_context'].includes(row.type)
+      if (!isCodex && row.type !== 'user' && row.type !== 'assistant') return 'skipped'
+      const ts = timestamp(row.timestamp)
+      if (ts == null && row.type !== 'session_meta' && row.type !== 'turn_context') return 'invalid'
+      const fallback = () => key(line)
+      return isCodex ? codex(row,ts,fallback) : claude(row,ts,fallback)
+    }
+
+    function push(line) {
+      if (result) throw new Error('Parser is finished')
+      if (!file) startFile()
+      if (typeof line === 'string') {
+        line = line.trim()
+        if (!line) return
+      }
+      stats.lines++
+      if (typeof line !== 'string') { stats.invalid++; return }
+      let row
+      try { row = JSON.parse(line) } catch { stats.invalid++; return }
+      const status = read(row,line)
+      if (status) stats[status]++
+    }
+
+    function finish() {
+      if (result) return result
+      // Restore order across overlapping files before differencing counters.
+      for (const [session, records] of counters) {
+        records.sort((a,b) => a.ts - b.ts || (a.total ?? 0) - (b.total ?? 0))
+        let high = 0
+        for (const {ts, model, total, last} of records) {
+          const tokens = total == null ? last : total - high
+          const id = total == null ? 'last/' + ts + '/' + last : 'total/' + total
+          if (tokens <= 0 || !emit('codex',session,ts,model,'usage',id,tokens)) stats.duplicates++
+          else high += tokens
+        }
+      }
+      events.sort((a,b) => a.ts - b.ts)
+      result = {events,stats}
+      ids.clear()
+      emitted.clear()
+      counters.clear()
+      file = null
+      return result
+    }
+
+    return {startFile,push,finish}
+  }
+
+  const api = Object.freeze({createParser})
+  if (typeof module === 'object' && module.exports) module.exports = api
+  else root.AWParse = api
+})(globalThis)</script>
+<script>// Aggregate parsed events only. No transcript, path or session identifier enters the report.
+;(function (root) {
+  'use strict'
+
+  const dayMs = 86400000
+  const families = new Set(['GPT-5', 'GPT-4', 'o-series', 'Claude Opus', 'Claude Sonnet', 'Claude Haiku'])
+  const kinds = new Set(['user', 'assistant', 'tool', 'usage'])
+
+  function checkYear(year) {
+    if (!Number.isInteger(year) || year < 1000 || year > 9999) throw new RangeError('Expected a four-digit year')
+    return year
+  }
+
+  // Translate instants to wall-clock components first. Only then use UTC arithmetic
+  // on the calendar labels, so neither a 23-hour nor a 25-hour day breaks a streak.
+  function clock(timeZone) {
+    if (timeZone === 'UTC') return ts => {
+      const d = new Date(ts)
+      return {year:d.getUTCFullYear(), month:d.getUTCMonth() + 1, day:d.getUTCDate(), hour:d.getUTCHours()}
+    }
+    const formatter = new Intl.DateTimeFormat('en-US', {
+      timeZone, calendar:'gregory', numberingSystem:'latn', hourCycle:'h23',
+      year:'numeric', month:'numeric', day:'numeric', hour:'numeric'
+    })
+    return ts => {
+      const local = {}
+      for (const part of formatter.formatToParts(ts)) {
+        if (part.type !== 'literal') local[part.type] = Number(part.value)
+      }
+      return local
+    }
+  }
+
+  function summarize(events, {year, timeZone = 'UTC', agent = 'all'} = {}) {
+    if (!Array.isArray(events)) throw new TypeError('Expected an array of parsed events')
+    if (!['all', 'claude', 'codex'].includes(agent)) throw new RangeError('Unknown agent')
+    if (typeof timeZone !== 'string') throw new TypeError('Expected a time zone name')
+    const localTime = clock(timeZone)
+    const years = new Set()
+    let latest = -Infinity
+    for (const e of events) {
+      if (!Number.isSafeInteger(e?.ts) || !Number.isSafeInteger(e.session) || e.session < 0 ||
+          (e.agent !== 'codex' && e.agent !== 'claude') || !kinds.has(e.kind) ||
+          (e.kind !== 'usage' && e.tokens !== 0)) throw new TypeError('Invalid parsed event')
+      latest = Math.max(latest, e.ts)
+    }
+    if (year === undefined) year = localTime(events.length ? latest : Date.now()).year
+    checkYear(year)
+    const first = Date.UTC(year, 0, 1)
+    const length = (Date.UTC(year + 1, 0, 1) - first) / dayMs
+    const days = Array.from({length}, (_, i) => ({
+      date:new Date(first + i * dayMs).toISOString().slice(0, 10), prompts:0, sessions:0, tokens:0, tools:0
+    }))
+    const hours = Array(24).fill(0)
+    const months = Array(12).fill(0)
+    const agents = {codex:0, claude:0}
+    const modelTokens = new Map()
+    const sessions = new Set()
+    const daily = new Map()
+    let prompts = 0, replies = 0, tools = 0, tokens = 0
+    for (const e of events) {
+      const local = localTime(e.ts)
+      years.add(checkYear(local.year))
+      if (local.year !== year || (agent !== 'all' && agent !== e.agent)) continue
+      const index = (Date.UTC(year, local.month - 1, local.day) - first) / dayMs
+      const day = days[index]
+      const session = e.agent + '/' + e.session
+      sessions.add(session)
+      if (!daily.has(index)) daily.set(index, new Set())
+      daily.get(index).add(session)
+      if (e.kind === 'user') {
+        prompts++
+        day.prompts++
+        agents[e.agent]++
+        hours[local.hour]++
+        months[local.month - 1]++
+      } else if (e.kind === 'assistant') {
+        replies++
+      } else if (e.kind === 'tool') {
+        tools++
+        day.tools++
+      } else if (e.kind === 'usage') {
+        if (!Number.isSafeInteger(e.tokens) || e.tokens < 0 || !Number.isSafeInteger(tokens + e.tokens)) {
+          throw new RangeError('Invalid token count or unsafe total')
+        }
+        if (!e.tokens) continue
+        const name = families.has(e.model) ? e.model : 'other'
+        tokens += e.tokens
+        day.tokens += e.tokens
+        modelTokens.set(name, (modelTokens.get(name) || 0) + e.tokens)
+      }
+    }
+    const models = Array.from(modelTokens, ([name, tokens]) => ({name, tokens}))
+      .sort((a, b) => b.tokens - a.tokens || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))
+    // Strict improvements keep the earliest day, hour or streak on ties.
+    let activeDays = 0, run = 0, streak = 0, busiestCount = 0
+    let start = '', end = '', busiest = ''
+    for (const [i, day] of days.entries()) {
+      day.sessions = daily.get(i)?.size || 0
+      if (!day.prompts) {
+        run = 0
+        continue
+      }
+      activeDays++
+      if (++run > streak) {
+        streak = run
+        start = days[i + 1 - run].date
+        end = day.date
+      }
+      if (day.prompts > busiestCount) {
+        busiestCount = day.prompts
+        busiest = day.date
+      }
+    }
+    const peakHour = prompts ? hours.indexOf(Math.max(...hours)) : null
+    return {
+      year, timeZone, agent, years:[...years].sort((a, b) => b - a),
+      sessions:sessions.size, prompts, replies, tools, tokens, activeDays,
+      streak, start, end, busiest, busiestCount, peakHour, days, hours, months, agents, models
+    }
+  }
+
+  // A seeded fictional year with busy weekdays, some weekends and a summer sprint.
+  // Leave both edges empty to keep all events in the same year from UTC-12 to UTC+14.
+  function demo(year = new Date().getUTCFullYear()) {
+    const first = Date.UTC(checkYear(year), 0, 1)
+    const length = (Date.UTC(year + 1, 0, 1) - first) / dayMs
+    let seed = year
+    const random = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296
+    const pick = n => Math.floor(n * random())
+    const candidates = []
+    for (let i = 1; i < length - 1; i++) {
+      const ts = first + i * dayMs
+      const weekday = new Date(ts).getUTCDay()
+      const weight = i >= 185 && i < 204 ? 2 : weekday === 0 || weekday === 6 ? 0 : 0.52
+      candidates.push({ts, score:weight + random()})
+    }
+    const events = []
+    let session = 0
+    const dates = candidates.sort((a, b) => b.score - a.score).slice(0, 250).sort((a, b) => a.ts - b.ts)
+    for (const date of dates) {
+      const count = 1 + pick(4)
+      for (let i = 0; i < count; i++) {
+        session++
+        const agent = random() < 0.57 ? 'codex' : 'claude'
+        const model = agent === 'codex' ? ['GPT-5', 'GPT-5', 'o-series'][pick(3)]
+          : ['Claude Sonnet', 'Claude Sonnet', 'Claude Opus', 'Claude Haiku'][pick(4)]
+        const hour = random() < 0.25 ? pick(24) : [9, 10, 11, 14, 15, 16, 20, 20, 20, 21][pick(10)]
+        const begin = date.ts + (60 * hour + pick(20)) * 60000
+        const turns = 1 + pick(8)
+        for (let j = 0; j < turns; j++) {
+          const ts = begin + j * 240000
+          const add = (kind, seconds, tokens = 0) => events.push({ts:ts + seconds * 1000, agent, session, kind, tokens, model})
+          add('user', 0)
+          const calls = pick(5)
+          for (let n = 0; n < calls; n++) add('tool', 10 + 12 * n)
+          add('assistant', 75)
+          add('usage', 76, 300 + pick(7200))
+        }
+      }
+    }
+    return events.sort((a, b) => a.ts - b.ts)
+  }
+
+  const api = Object.freeze({summarize, demo})
+  if (typeof module === 'object' && module.exports) module.exports = api
+  else root.AWStats = api
+})(globalThis)</script>
+<script>'use strict'
+// The poster is a pure function of four public counts, the selected agent and
+// the hourly distribution. The browser renders this same SVG into the PNG.
+;(function(root) {
+  const colors = {
+    lime:['#dafa54','#101800','#101800'],
+    wave:['#aebeff','#111643','#2838c8'],
+    flame:['#ff6941','#30130c','#572015'],
+    night:['#181b25','#f4f3ed','#c8fa5a']
+  }
+  const esc = s => String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'})[c])
+  const num = n => Number.isSafeInteger(n)&&n>0?n:0
+  const fmt = n => num(n).toLocaleString('en-US')
+  const pi = Math.PI
+  const r = v => Math.round(v*10)/10
+
+  function pattern(s,ink) {
+    const hours=Array.from({length:24},(_,i)=>num(s.hours?.[i]))
+    const peak = Math.max(...hours,1)
+    const values=hours.map(n=>n/peak)
+    const phase=(num(s.peakHour)/24)*pi*2
+    // Each sector corresponds to one hour. Interpolation preserves the profile
+    // while the rotation between rings builds a continuous, open spiral.
+    const points=[]
+    const segments=120
+    for(let j=0;j<segments;j++) {
+      const h=j*24/segments, k=Math.floor(h), t=(1-Math.cos(pi*(h-k)))/2
+      const v=values[k]*(1-t)+values[(k+1)%24]*t
+      const a=j/segments*2*pi-pi/2
+      points.push([a,v])
+    }
+    let d=''
+    for(let row=0;row<43;row++) {
+      const k=row/42
+      let ring=''
+      for(const [a,v] of points) {
+        const rad=(100+262*k)*(1+.085*Math.cos(5*a+phase)+.08*Math.cos(3*a-phase)+v*.21)
+        const theta=a+1.17*k+phase*.23
+        const x=1284+Math.cos(theta)*rad
+        const y=466+Math.sin(theta)*rad*.91
+        ring+=(ring?'L':'M')+r(x)+' '+r(y)
+      }
+      d+=ring+'Z'
+    }
+    return '<path fill="none" stroke="'+ink+'" stroke-width="3.9" stroke-linejoin="round" d="'+d+'"/>'
+  }
+
+  function poster(s,o={}) {
+    const zh=o.lang==='zh', t=(en,cn)=>zh?cn:en
+    const [bg,ink,accent]=colors[Object.hasOwn(colors,o.theme)?o.theme:'lime']
+    const font='Arial, Helvetica, Microsoft YaHei, sans-serif'
+    const mono='Consolas, Menlo, monospace'
+    const agent=s.agent==='codex'?'Codex':s.agent==='claude'?'Claude Code':'Claude Code + Codex'
+    const p=fmt(s.prompts), y=String(num(s.year)).slice(-4)
+    const text=(x,y,v,size,bold=500,space=0,family=font,anchor='start')=>
+      '<text x="'+x+'" y="'+y+'" font-family="'+family+'" font-size="'+size+'" font-weight="'+bold+'" letter-spacing="'+space+'" text-anchor="'+anchor+'">'+esc(v)+'</text>'
+    const metric=(x,n,label)=>text(x,804,fmt(n),Math.min(100,Math.floor(555/Math.max(fmt(n).length,1))),700,-4)+text(x,861,label,32,600)
+    const title=[y,'Agent Wrapped',agent,fmt(s.prompts)+t(' prompts',' 条提示'),fmt(s.activeDays)+t(' active days',' 个活跃日'),fmt(s.sessions)+t(' sessions',' 次会话'),fmt(s.streak)+t(' days in a row',' 天连续活跃')].join(' · ')
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="1620" height="1080" viewBox="0 0 1620 1080" role="img">'+
+      '<title>'+esc(title)+'</title><rect fill="'+bg+'" width="1620" height="1080"/>'+
+      '<g fill="'+ink+'">'+pattern(o.hideHours ? {} : s,accent)+
+      '<path d="M84 87l24 40 24-57 22 57 25-49" stroke="'+ink+'" stroke-width="13" fill="none"/>'+
+      text(205,121,'Agent Wrapped',52,750,-2)+
+      (o.demo?'<rect x="604" y="74" width="124" height="54" fill="none" rx="27" stroke="'+ink+'" stroke-width="2"/>'+text(666,110,t('DEMO','示例'),27,700,1,mono,'middle'):'')+
+      text(85,286,agent,43,600,-1)+
+      text(70,520,p,Math.min(262,Math.floor(1270/Math.max(p.length,1))),760,-Math.min(16,Math.floor(70/p.length)))+
+      text(88,630,t(s.prompts===1?'prompt sent':'prompts sent','条编程提示'),61,550,-2)+
+      metric(87,s.activeDays,t('Active days','活跃天数'))+
+      metric(428,s.sessions,t('Sessions','会话次数'))+
+      metric(764,s.streak,t('Day streak','最长连续天数'))+
+      text(1284,493,y,66,800,-4,mono,'middle')+
+      '<path stroke="'+ink+'" stroke-width="2" d="M88 927H1532"/>'+
+      text(88,1008,'github.com/technology1521/agent-wrapped',32,600,-.4,mono)+
+      text(1532,1008,t('YEAR IN CODE','编程年报')+' / '+y,32,700,1,mono,'end')+
+      '</g></svg>'
+  }
+  const api={poster}
+  if (typeof module!=='undefined'&&module.exports) module.exports=api
+  else root.AWArt=api
+})(globalThis)</script>
+<script>'use strict'
+;(() => {
+  const $=id=>document.getElementById(id)
+  const list=(selector)=>[...document.querySelectorAll(selector)]
+  const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n}
+  const number=n=>n.toLocaleString('en-US')
+  const hour=n=>n==null?'—':String(n).padStart(2,'0')+':00'
+  const params=new URLSearchParams(location.search)
+  const initial=window.wrappedReport
+  let lang=params.get('lang')||initial?.lang||navigator.language
+  let zh=/^zh/i.test(lang)
+  const t=(en,cn)=>zh?cn:en
+  const plural=(n,name,cn)=>t(' '+name+(n===1?'':'s'),cn)
+  const yearNow=new Date().getUTCFullYear()
+  let session={demo:true,events:AWStats.demo(yearNow),timeZone:'UTC',agent:'all',year:yearNow}
+  if(initial)session={demo:initial.demo,fixed:initial.summary,year:initial.summary.year,
+    timeZone:initial.summary.timeZone, agent:initial.summary.agent}
+  let summary,theme='lime',card='',drawing=0,request=0
+  const copy={
+    open:['Open session logs','导入会话记录'],local:['Processed on this device','仅在本机处理'],
+    make:['Make your card','定制分享卡'],source:['Coding agent','编程助手'],both:['Both','全部'],
+    year:['Year','年份'],tz:['Time zone','时区'],color:['Palette','配色'],clear:['Clear data','清除数据'],
+    png:['Save card as PNG','保存 PNG 海报'],svg:['Save SVG','下载 SVG'],json:['Stats JSON','统计 JSON'],
+    hideHours:['Hide my hourly pattern on PNG and SVG','在 PNG 和 SVG 海报上隐藏作息规律'],
+    activity:['Daily activity','活跃日历'],less:['Less','少'],more:['More','多'],
+    rhythm:['Coding rhythm','编程时段'],stats:['By the numbers','使用统计'],
+    method:['What counts and what stays private?','统计口径与隐私说明'],
+    dialog:['Open local sessions','打开本地会话'],
+    private:['Choose Claude Code or Codex JSONL files. Your logs stay on this device.','选择 Claude Code 或 Codex 的 JSONL 文件。会话记录仅在本机处理。'],
+    drop:['Drop .jsonl files here','把 .jsonl 文件拖到这里'],
+    browse:['Choose files','选择文件'],directory:['Choose folder','选择文件夹'],
+    where:['Look in your home folder','通常在用户主目录下'],
+    limit:['Open up to 256 MiB at once. For a large history, use the CLI. New files replace the current report.','一次最多读取 256 MiB。记录较多时可以使用命令行。新导入的记录会替换当前报告。'],
+    cli:['Run from the terminal','查看命令行用法'],
+    lime:['Citron','青柠'],wave:['Periwinkle','蓝紫'],flame:['Tangerine','橙红'],night:['Midnight','午夜']
+  }
+  const descriptions=[
+    ['An active day has at least one user prompt. Days, streaks and hours use the selected time zone. A session counts when it has any recognized event, including a reply, a tool call or reported usage. Ties go to the earliest day or hour.',
+     '至少发出一条提示的日期记作活跃日。日期、连续天数和小时按所选时区计算。只要会话里存在可识别的事件，就计入会话数。遇到并列时取最早的日期或小时。'],
+    ['Token counts use the usage fields recorded in your logs, including cache reads where reported. Some sessions omit them. This view cannot determine charges or time spent working.',
+     'Token 数据来自日志中记录的用量，含已报告的缓存读取。部分记录没有用量信息。这里无法推算账单金额或实际工时。'],
+    ['Only files you open are read. No account, network requests or browser storage are needed. Clear data or close the tab to drop imported events. The demo uses a fictional full year.',
+     '只读取你选择的文件，无需账号、网络或浏览器存储。清除数据或关闭标签页即可移除导入的事件。示例采用一整年的虚构记录。'],
+    ['The image shows totals and a pattern shaped by hourly activity. JSON and HTML also reveal dates, hours, model families and time zone. Review those details before sharing. No export includes chat text or paths.',
+     '分享图会显示汇总数字，图案取决于每小时的活跃情况。JSON 和 HTML 还包含日期、时段、模型系列和时区。分享前请核对这些信息。导出文件不含对话原文和路径。']
+  ]
+  function translate() {
+    document.documentElement.lang=t('en','zh-CN')
+    document.title=t('Agent Wrapped · Your year in Claude Code and Codex','Agent Wrapped · 你的 AI 编程年报')
+    $('lang').textContent=t('中文','English')
+    $('heading').replaceChildren(document.createTextNode(t('Your year in ','你的 AI ')),el('em',t('code.','编程年报')))
+    for(const elem of list('[data-t]')) elem.textContent=t(...copy[elem.dataset.t])
+    for(const elem of list('[data-theme]')) {
+      elem.title=t(...copy[elem.dataset.theme])
+      elem.setAttribute('aria-label',elem.title)
+    }
+    $('closeImport').setAttribute('aria-label',t('Close','关闭'))
+    $('explain').replaceChildren(...descriptions.map(pair=>el('p',t(...pair))))
+    $('reset').textContent=session.fixed?t('Try demo','查看示例'):t('Clear data','清除数据')
+  }
+  function selector(node,values,value) {
+    node.replaceChildren(...values.map(v=>new Option(String(v).replaceAll('_',' '),v,false,v===value)))
+    node.disabled=!!session.fixed||values.length<2
+  }
+  function settings() {
+    const {agent,year,timeZone,fixed}=session
+    const years = !fixed&&session.demo ? [yearNow,yearNow-1,yearNow-2] :
+      Array.from(new Set([...summary.years,year])).sort((a,b)=>b-a)
+    selector($('year'),years,year)
+    if($('zone').options.length===0 || !$('zone').querySelector('option:checked') ||
+       $('zone').value!==timeZone || $('zone').disabled!==!!fixed) {
+      const local=Intl.DateTimeFormat().resolvedOptions().timeZone
+      const available=Intl.supportedValuesOf?.('timeZone') || ['Europe/London','America/New_York','Asia/Shanghai','Asia/Tokyo','Australia/Sydney']
+      selector($('zone'),fixed?[timeZone]:[...new Set(['UTC',local,timeZone,...available])],timeZone)
+    }
+    for(const btn of list('[data-agent]')) {
+      btn.setAttribute('aria-pressed',String(btn.dataset.agent===agent))
+      btn.disabled=!!fixed
+    }
+    const info=session.stats
+    $('source').textContent=(session.demo?t('Fictional demo','虚构示例'):session.fixed?t('Saved report','已保存的报告'):
+      number(info.files)+plural(info.files,'local file',' 个本地文件'))+' · '+year+' · '+timeZone.replaceAll('_',' ')
+    $('reset').hidden=session.demo&&!fixed
+    let msg=''
+    if(!summary.sessions) msg=fixed?t('No activity in this report. Open logs or generate a report for another year.','本报告没有活动。请导入会话记录或生成其他年份的年报。'):t('No activity for this selection. Try another year or agent.','当前选择没有活动，可以切换年份或编程助手。')
+    else if(info)msg=t('Import complete. ','已导入。')+number(info.lines)+t(' lines · ',' 行 · ')+
+      number(info.invalid)+t(' invalid · ',' 行无效 · ')+number(info.skipped)+t(' ignored · ',' 行忽略 · ')+
+      number(info.duplicates)+t(' duplicates',' 行重复')
+    $('notice').textContent=msg
+    $('notice').hidden=!msg
+  }
+
+  function draw() {
+    const id=++drawing
+    const canvas=$('art')
+    for (const b of list('[data-theme]')) b.setAttribute('aria-pressed',String(b.dataset.theme===theme))
+    const s=summary
+    canvas.setAttribute('aria-label',[
+      s.year,s.agent,number(s.prompts)+t(' prompts',' 条提示'),s.activeDays+t(' active days',' 个活跃日'),
+      number(s.sessions)+t(' sessions',' 次会话'),s.streak+t(' days in a row',' 天连续活跃')
+    ].join(' · '))
+    card=AWArt.poster(s,{lang:t('en','zh'),theme,demo:session.demo,hideHours:$('hideHours').checked})
+    $('save').disabled=true
+    const url=URL.createObjectURL(new Blob([card],{type:'image/svg+xml;charset=utf-8'}))
+    const img=new Image()
+    const ctx=canvas.getContext('2d')
+    ctx.clearRect(0,0,canvas.width,canvas.height)
+    img.onload=()=>{
+      URL.revokeObjectURL(url)
+      if(id!==drawing)return
+      ctx.drawImage(img,0,0)
+      $('save').disabled=false
+    }
+    img.onerror=()=>{
+      URL.revokeObjectURL(url)
+      if(id!==drawing)return
+      $('notice').hidden=false
+      $('notice').textContent=t('The preview could not render. SVG is still available.','预览加载失败，仍可下载 SVG。')
+    }
+    img.src=url
+  }
+  function calendar(s) {
+    const halves=list('#map .map')
+    for(const grid of halves)grid.replaceChildren()
+    const shift=(new Date(s.days[0].date+'T00:00:00Z').getUTCDay()+6)%7
+    for(let i=0;i<shift;i++)halves[0].append(el('b'))
+    const selected=s.days.findIndex(d=>d.date===s.busiest)
+    const buttons=[]
+    let current
+    const activate=b=>{
+      if(current){
+        current.tabIndex=-1
+        current.setAttribute('aria-pressed','false')
+      }
+      current=b
+      b.tabIndex=0
+      b.setAttribute('aria-pressed','true')
+      $('day').textContent=b.title
+    }
+    s.days.forEach((d,i)=>{
+      const b=el('button')
+      const text=d.date+' · '+number(d.prompts)+plural(d.prompts,'prompt',' 条提示')+' · '+
+        number(d.sessions)+plural(d.sessions,'session',' 次会话')
+      b.title=text
+      b.setAttribute('aria-label',text)
+      b.setAttribute('aria-pressed','false')
+      b.className='l'+(d.prompts?Math.ceil(4*d.prompts/s.busiestCount):0)
+      b.tabIndex=-1
+      b.onclick=b.onfocus=()=>activate(b)
+      b.onpointerenter=()=>$('day').textContent=text
+      b.onpointerleave=()=>$('day').textContent=current?.title||''
+      b.onkeydown=e=>{
+        const step={ArrowRight:7,ArrowLeft:-7,ArrowUp:-1,ArrowDown:1}[e.key]
+        if(step) {e.preventDefault();buttons[Math.max(0,Math.min(s.days.length-1,i+step))].focus()}
+      }
+      buttons.push(b)
+      halves[Math.floor((shift+i)/189)].append(b)
+    })
+    activate(buttons[Math.max(0,selected)])
+    $('activeText').textContent=s.activeDays+plural(s.activeDays,'active day',' 个活跃日')+(s.start?' · '+t('Best streak ','最长连续 ')+s.start+' – '+s.end:'')
+  }
+  function stats(s) {
+    const max=Math.max(1,...s.hours)
+    $('peak').textContent=s.peakHour==null?t('No prompts recorded','没有提示记录'):
+      t('Peak hour ','最活跃时段 ')+hour(s.peakHour)+' – '+hour((s.peakHour+1)%24)+' · '+number(max)+plural(max,'prompt',' 条提示')
+    $('readHour').textContent=s.timeZone
+    $('hourBars').replaceChildren(...s.hours.map((n,i)=>{
+      const b=el('button')
+      b.style.height=(n?Math.max(n/max*100,2):1)+'%'
+      b.title=hour(i)+' · '+number(n)+plural(n,'prompt',' 条提示')
+      b.setAttribute('aria-label',b.title)
+      if(i===s.peakHour)b.className='best'
+      b.onpointerenter=b.onfocus=b.onclick=()=>$('readHour').textContent=b.title
+      return b
+    }))
+    const rows=[
+      ['Claude Code'+t(' prompts',' 提示'),number(s.agents.claude)],
+      ['Codex'+t(' prompts',' 提示'),number(s.agents.codex)],
+      [t('Replies','文字回复'),number(s.replies)],
+      [t('Tool calls','工具调用'),number(s.tools)],
+      [t('Recorded tokens','记录的 token'),number(s.tokens)],
+      [t('Top model by tokens','Token 最多的模型'),s.models[0]?.name||'—'],
+      [t('Busiest day','最活跃日'),s.busiest||'—']
+    ]
+    $('counts').replaceChildren(...rows.map(([k,v])=>{
+      const row=el('div')
+      row.append(el('dt',k),el('dd',v))
+      return row
+    }))
+  }
+  function refresh(recalculate=true) {
+    if(recalculate) {
+      summary=session.fixed||AWStats.summarize(session.events,session)
+      session.year=summary.year
+    }
+    translate()
+    settings()
+    draw()
+    calendar(summary)
+    stats(summary)
+  }
+
+  async function loadFiles(input) {
+    const chosen=Array.from(input).filter(f=>/\.jsonl$/i.test(f.name))
+    const id=++request
+    const message=text=>$('progress').textContent=text
+    if(!chosen.length)return message(t('Choose at least one .jsonl file.','请选择至少一个 .jsonl 文件。'))
+    if(chosen.length>10000||chosen.reduce((n,f)=>n+f.size,0)>256*1024*1024) {
+      return message(t('Over 10,000 files or 256 MiB. Try a smaller folder or the CLI.','超过一万个文件或 256 MiB，请选择较小的文件夹或使用命令行。'))
+    }
+    const parser=AWParse.createParser()
+    const maxLine=16*1024*1024
+    let lines=0
+    function push(line) {
+      if(++lines>1000000||line.length>maxLine)throw new RangeError()
+      parser.push(line)
+    }
+    try {
+      for(let i=0;i<chosen.length;i++) {
+        if(id!==request)return
+        message(t('Reading ','正在读取 ')+(i+1)+' / '+chosen.length)
+        parser.startFile()
+        const reader=chosen[i].stream().getReader()
+        const decoder=new TextDecoder('utf-8',{fatal:true})
+        let rest='',tick=performance.now()
+        try {
+          for(;;) {
+            if(id!==request)return
+            const {done,value}=await reader.read()
+            const data=rest+(done?decoder.decode():decoder.decode(value,{stream:true}))
+            const rows=data.split('\n')
+            rest=rows.pop()
+            for(const line of rows)push(line)
+            if(rest.length>maxLine)throw new RangeError()
+            if(done){if(rest)push(rest);break}
+            if(performance.now()-tick>50) {
+              await new Promise(resolve=>setTimeout(resolve,0))
+              tick=performance.now()
+            }
+          }
+        } finally {await reader.cancel().catch(()=>{})}
+      }
+      if(id!==request)return
+      const {events,stats}=parser.finish()
+      if(!events.length)return message(t('No supported events found. Choose Codex or Claude Code session logs.','没有找到可识别的事件，请选择 Codex 或 Claude Code 会话日志。'))
+      const next={events,stats,demo:false,timeZone:session.timeZone,agent:'all'}
+      const data=AWStats.summarize(events,next)
+      session={...next,year:data.year}
+      summary=data
+      $('import').close()
+      refresh(false)
+    } catch(err) {
+      if(id===request)message(err instanceof RangeError?
+        t('This log exceeds browser limits. Try the CLI.','数据超过浏览器处理范围，请尝试命令行。'):
+        t('Could not read these files. Choose UTF-8 JSONL logs.','读取失败，请使用 UTF-8 编码的 JSONL 文件。'))
+    }
+  }
+  function download(blob,name) {
+    if(!blob)return
+    const url=URL.createObjectURL(blob)
+    const a=el('a')
+    a.href=url
+    a.download='agent-wrapped-'+summary.year+'-'+summary.agent+(session.demo?'-demo':'')+'.'+name
+    document.body.append(a)
+    a.click()
+    a.remove()
+    setTimeout(()=>URL.revokeObjectURL(url),30000)
+  }
+  $('save').onclick=()=>{
+    const id=drawing
+    $('art').toBlob(blob=>{if(id===drawing)download(blob,'png')},'image/png')
+  }
+  $('saveSVG').onclick=()=>download(new Blob([card],{type:'image/svg+xml;charset=utf-8'}),'svg')
+  $('saveJson').onclick=()=>download(new Blob([JSON.stringify(summary,null,2)+'\n'],{type:'application/json'}),'json')
+  $('lang').onclick=()=>{zh=!zh;refresh(false)}
+  $('year').onchange=()=>{
+    session.year=Number($('year').value)
+    if(session.demo)session.events=AWStats.demo(session.year)
+    refresh()
+  }
+  $('zone').onchange=()=>{
+    const next={...session,timeZone:$('zone').value}
+    try {
+      let updated=AWStats.summarize(next.events,next)
+      if(!updated.years.includes(next.year)) {
+        next.year=updated.years[0]
+        updated=AWStats.summarize(next.events,next)
+      }
+      session=next;summary=updated;refresh(false)
+    } catch {
+      $('zone').value=session.timeZone
+      $('notice').hidden=false
+      $('notice').textContent=t('This time zone puts a date out of range.','转换时区后部分日期超出范围。')
+    }
+  }
+  for(const b of list('[data-agent]'))b.onclick=()=>{session.agent=b.dataset.agent;refresh()}
+  for(const b of list('[data-theme]'))b.onclick=()=>{theme=b.dataset.theme;draw()}
+  $('hideHours').onchange=draw
+  $('add').onclick=()=>{$('progress').textContent='';$('import').showModal()}
+  $('closeImport').onclick=()=>$('import').close()
+  $('import').onclose=()=>{request++;$('drop').classList.remove('over')}
+  $('browse').onclick=()=>$('files').click()
+  $('browseDir').onclick=()=>$('folder').click()
+  $('browseDir').hidden=!('webkitdirectory' in $('folder'))
+  for(const button of [$('folder'),$('files')])button.onchange=()=>{
+    if(button.files.length)loadFiles(button.files)
+    button.value=''
+  }
+  $('drop').ondragover=e=>{e.preventDefault();$('drop').classList.add('over')}
+  $('drop').ondragleave=()=>$('drop').classList.remove('over')
+  $('drop').ondrop=e=>{
+    e.preventDefault()
+    $('drop').classList.remove('over')
+    loadFiles(e.dataTransfer.files)
+  }
+  for(const name of ['dragover','drop'])window.addEventListener(name,e=>e.preventDefault())
+  $('reset').onclick=()=>{
+    request++
+    session={demo:true,events:AWStats.demo(yearNow),year:yearNow,agent:'all',timeZone:'UTC'}
+    refresh()
+  }
+  refresh()
+})()</script>
+</body>
+</html>

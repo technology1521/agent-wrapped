@@ -1,0 +1,8 @@
+{"timestamp":"2025-12-31T20:10:00Z","type":"session_meta","payload":{"id":"fictional-ferry"}}
+{"timestamp":"2025-12-31T20:10:01Z","type":"turn_context","payload":{"model":"gpt-5-codex"}}
+{"timestamp":"2025-12-31T20:10:02Z","type":"event_msg","payload":{"type":"user_message","message":"Add a winter timetable."}}
+{"timestamp":"2025-12-31T20:10:10Z","type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"total_tokens":200}}}}
+{"timestamp":"2026-01-01T04:50:02Z","type":"event_msg","payload":{"type":"user_message","message":"Mark the first ferry."}}
+{"timestamp":"2026-01-01T04:50:10Z","type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"total_tokens":420}}}}
+{"timestamp":"2026-01-01T05:05:02Z","type":"event_msg","payload":{"type":"user_message","message":"Add a wheelchair icon."}}
+{"timestamp":"2026-01-01T05:05:10Z","type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"total_tokens":660}}}}
